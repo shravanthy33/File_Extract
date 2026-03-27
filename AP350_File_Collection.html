@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AP350 File Extractor</title>
+    <style>
+        /* Vibecoded: Modern, simple, vibrant style */
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #8083ff 0%, #fff7ea 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        h1 {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            color: #333356;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+        }
+        .container {
+            background: rgba(255,255,255,0.85);
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(144,166,255,0.12);
+            padding: 32px 24px;
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+        label {
+            font-size: 1.1em;
+            padding-bottom: 6px;
+            color: #5f5f80;
+        }
+        input[type="file"] {
+            border-radius: 8px;
+            padding: 8px;
+        }
+        button {
+            background: linear-gradient(90deg, #fbd857 0%, #7c83ff 100%);
+            border: none;
+            border-radius: 8px;
+            color: #293775;
+            padding: 10px 24px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: box-shadow 0.2s ease;
+            box-shadow: 0 2px 8px rgba(102,102,255,0.09);
+        }
+        button:hover {
+            background: linear-gradient(90deg, #fbee95 0%, #565ae0 100%);
+            color: #fff;
+        }
+        .info {
+            font-size: 0.95em;
+            color: #676787;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>AP350 File Name Extractor</h1>
+    <div class="container">
+        <label for="folderInput">Choose a folder:</label>
+        <!-- Folder selection input -->
+        <input type="file" id="folderInput" webkitdirectory directory multiple>
+        <div class="info">Select a folder containing files. Only files with names starting with <strong>AP350</strong> will be listed.</div>
+        <!-- Download button -->
+        <button id="downloadBtn">Download as CSV File</button>
+    </div>
+
+    <script>
+    // Util: Download a CSV file with the matched filenames
+    function downloadCSV(filenames) {
+        // CSV Header
+        let csvContent = "data:text/csv;charset=utf-8,";
+        csvContent += "Filename\r\n"; // Add header row
+
+        // Add each filename as a new row
+        filenames.forEach(function(row) {
+            csvContent += row + "\r\n";
+        });
+
+        // Trigger download
+        var encodedUri = encodeURI(csvContent);
+        var link = document.createElement("a");
+        link.setAttribute("href", encodedUri);
+        link.setAttribute("download", "AP350_Filenames.csv");
+        document.body.appendChild(link); // Required for FF
+
+        link.click(); // This will download the data file named "AP350_Filenames.csv".
+        document.body.removeChild(link);
+    }
+
+    // Handler for the Download Button
+    document.getElementById("downloadBtn").addEventListener("click", function() {
+        // Access selected files from folder input
+        let input = document.getElementById("folderInput");
+        let files = input.files;
+
+        if (!files || files.length === 0) {
+            alert("Please select a folder first.");
+            return;
+        }
+
+        // Filter files starting with "AP350"
+        let matched = [];
+        for (let f of files) {
+            // Only get the filename (not full path)
+            let fname = f.webkitRelativePath || f.name;
+            // Match basename only, i.e., after last slash
+            let basename = fname.split('/').pop();
+            if (basename.startsWith("AP350")) {
+                matched.push(fname);
+            }
+        }
+
+        if (matched.length === 0) {
+            alert("No files starting with 'AP350' found in the selected folder.");
+            return;
+        }
+
+        // Generate and download CSV file
+        downloadCSV(matched);
+    });
+
+    </script>
+</body>
+</html>
+
+
+Deficit of BA Unrestricted-use 14 PC : 230L0398 K701 PDB3 0005661619
